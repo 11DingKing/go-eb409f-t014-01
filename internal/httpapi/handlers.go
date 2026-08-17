@@ -31,6 +31,11 @@ func statusForErr(err error) int {
 		return http.StatusNotFound
 	case errors.Is(err, state.ErrInvalidTransition):
 		return http.StatusConflict
+	case errors.Is(err, state.ErrGuardFailed):
+		// A failed guard means a business precondition is unmet (e.g. missing
+		// dual signature, grading deadline exceeded) — a conflict with the
+		// order's current state, not a malformed request.
+		return http.StatusConflict
 	default:
 		return http.StatusBadRequest
 	}
