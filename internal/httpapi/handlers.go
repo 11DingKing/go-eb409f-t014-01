@@ -29,7 +29,7 @@ func statusForErr(err error) int {
 		return http.StatusOK
 	case errors.Is(err, service.ErrNotFound):
 		return http.StatusNotFound
-	case errors.Is(err, state.ErrInvalidTransition):
+	case errors.Is(err, state.ErrInvalidTransition), errors.Is(err, state.ErrGuardFailed):
 		return http.StatusConflict
 	default:
 		return http.StatusBadRequest
